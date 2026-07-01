@@ -7,7 +7,7 @@
 <meta name="description" content="Un raggio che illumina il cuore, di Matteo Socci. Scopri la felicità che resta per sempre. 755 pagine, 824 riflessioni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --gold:#B8860B;--gold-light:#D4A843;--gold-pale:#F5E6C0;
@@ -16,8 +16,12 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text-mid);line-height:1.65;min-height:100vh;}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;}
+body{font-family:'Inter','Noto Sans',sans-serif;background:var(--cream);color:var(--text-mid);line-height:1.65;min-height:100vh;}
+h1,h2,h3{font-family:'Cormorant Garamond','Noto Sans',serif;}
+html[lang="ja"] body,html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3{font-family:'Noto Sans JP',sans-serif;}
+html[lang="zh"] body,html[lang="zh"] h1,html[lang="zh"] h2,html[lang="zh"] h3{font-family:'Noto Sans SC',sans-serif;}
+html[lang="th"] body,html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-family:'Noto Sans Thai',sans-serif;}
+html[lang="ar"] body,html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:'Noto Sans Arabic',sans-serif;}
 
 /* LANG BAR */
 .lang-bar{background:var(--navy);padding:.6rem 2rem;display:flex;justify-content:flex-end;gap:.25rem;position:sticky;top:0;z-index:100;}
@@ -25,6 +29,13 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;}
 .lang-btn:hover{color:var(--gold-light);}
 .lang-btn.active{color:var(--gold-light);font-weight:600;background:rgba(255,255,255,.08);}
 .lang-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+.lang-btn[data-lang="ja"],.lang-btn[data-lang="zh"],.lang-btn[data-lang="th"],.lang-btn[data-lang="ar"]{font-family:"Noto Sans",sans-serif;}
+
+/* RTL (Arabic) */
+html[dir="rtl"] body{direction:rtl;}
+html[dir="rtl"] .hero-inner{flex-direction:row-reverse;}
+html[dir="rtl"] .forwhom-item,html[dir="rtl"] .promise{flex-direction:row-reverse;text-align:right;}
+html[dir="rtl"] .lang-bar{justify-content:flex-start;}
 
 /* AVAILABILITY NOTE */
 .avail-note{display:none;background:var(--gold-pale);color:#5c4b1a;text-align:center;padding:.7rem 1.5rem;font-size:.85rem;border-bottom:1px solid var(--gold);}
@@ -143,6 +154,12 @@ footer a{color:var(--gold-light);text-decoration:none;}
   <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
   <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
   <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+  <button class="lang-btn" data-lang="ro" onclick="setLang('ro')">RO</button>
+  <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+  <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+  <button class="lang-btn" data-lang="th" onclick="setLang('th')">ไทย</button>
+  <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">العربية</button>
 </nav>
 
 <div class="avail-note" id="avail-note" data-i18n="avail-note"></div>
@@ -597,6 +614,336 @@ const i18n = {
     "buy-sub": "Edição em brochura — entrega ao domicílio",
     "footer-meta": "Matteo Socci · 755 páginas · 824 reflexões",
     "avail-note": "Este livro está atualmente disponível apenas em italiano. Assim que existir uma tradução em português, será publicada aqui."
+  },
+  ro: {
+    "eyebrow": "O operă spirituală care schimbă viața",
+    "gloss": "„O rază care luminează inima”",
+    "tagline": "Descoperă fericirea care rămâne pentru totdeauna",
+    "stat-pages": "pagini", "stat-refl": "reflecții", "stat-themes": "teme",
+    "cta-buy": "Cumpără pe Amazon",
+    "quote": "„Nu contează cine ești sau în ce crezi: în aceste pagini vei găsi ceva care te privește îndeaproape.”",
+    "question": "Ai avut vreodată senzația că îți lipsește ceva, chiar și atunci când pare că ai totul? Ai căutat vreodată un sens care să dea semnificație durerii, bucuriei, zilelor care trec prea repede?",
+    "promise-1": "Răspunsuri adevărate la cele mai profunde întrebări ale sufletului",
+    "promise-2": "O bucurie interioară profundă care nu se stinge niciodată",
+    "promise-3": "Lumină pentru zilele întunecate, putere în suferință",
+    "promise-4": "O întâlnire cu Prezența care te caută dintotdeauna",
+    "promise-5": "Speranță statornică în cele mai grele momente ale vieții",
+    "promise-6": "Pace autentică ce rezistă haosului lumii",
+    "forwhom-label": "această carte este pentru tine dacă...",
+    "forwhom-1": "Simți că îți lipsește ceva, chiar și atunci când ai totul",
+    "forwhom-2": "Cauți o bucurie care nu se stinge odată cu trecerea timpului",
+    "forwhom-3": "Ești rănit și ai nevoie de o mângâiere adevărată",
+    "forwhom-4": "Ți-ai pierdut drumul și cauți o direcție",
+    "forwhom-5": "Te îndoiești, dar în adâncul sufletului însetezi după adevăr",
+    "forwhom-6": "Îți dorești o căsnicie mai luminoasă și mai profundă",
+    "forwhom-7": "Îți este teamă de moarte sau de suferință",
+    "forwhom-8": "Vrei să-L cunoști îndeaproape pe Dumnezeul Bibliei",
+    "themes-label": "câteva dintre razele de lumină ale cărții",
+    "themes": ["Dumnezeu și omul","Frumusețea creației","Sensul vieții","Liberul arbitru","Isus în viața de zi cu zi","Pace interioară","O credință care transformă","O căsnicie fericită","Bucurie adevărată","Suferință și durere","Speranță","Misterul morții","și multe altele..."],
+    "cta-strip": "⚡ Nu amâna. Fiecare zi fără această lumină este încă o zi de întuneric. ⚡",
+    "cta-strip-2": "⚡ Nu amâna. Fiecare zi fără această lumină este încă o zi de întuneric. ⚡",
+    "back-eyebrow": "o carte care zguduie, mângâie și transformă",
+    "back-sub": "Descoperă fericirea care rămâne pentru totdeauna — Matteo Socci",
+    "back-intro-1": "Aceasta nu este o carte ca oricare alta. Este o întâlnire. O voce care vorbește spiritului tău, care atinge ceea ce este mai adevărat în tine.",
+    "back-intro-2": "824 de reflecții fulgerătoare · 755 de pagini · O multitudine de teme profunde ale vieții.",
+    "pullquote": "„Pentru cine a citit mult și crede că știe totul, va fi o provocare. Pentru cine nu a citit niciodată ceva asemănător, va fi o descoperire. Pentru cine caută răspunsuri, va fi o cheie. Pentru cine nu caută nimic, va fi o trezire.”",
+    "pullquote-attr": "— din carte",
+    "card1-title": "Cine este cu adevărat Dumnezeu?",
+    "card1-body": "Nu o entitate îndepărtată, ci un Tată care dorește o relație personală. Ascultă, însoțește și călăuzește fără a impune.",
+    "card2-title": "Frumusețea creației",
+    "card2-body": "Cerul înstelat, valurile, cântecul păsărilor: fiecare element este un semn viu al iubirii Creatorului.",
+    "card3-title": "Sensul vieții",
+    "card3-body": "„De ce sunt aici?” De la o viață frenetică la o existență plină de scop autentic și de plinătate interioară.",
+    "card4-title": "Pace interioară și bucurie adevărată",
+    "card4-body": "O bucurie profundă care nu depinde de circumstanțe, înrădăcinată în întâlnirea cu sensul vieții.",
+    "card5-title": "Căsnicia fericită",
+    "card5-body": "Iubire, respect și fidelitate pentru a construi o căsnicie solidă, bucuroasă și durabilă în timp.",
+    "card6-title": "Suferință, speranță și moarte",
+    "card6-body": "Nimeni nu este singur în durere. Putere în momentele întunecate și lumină dincolo de cel mai mare mister.",
+    "berean-title": "Ce este spiritul bereean?",
+    "berean-subtitle": "— citește această carte cu acest spirit",
+    "berean-body-1": "Bereenii erau un popor al antichității, celebru pentru o atitudine rară: ascultau cu entuziasm, dar verificau totul personal, cercetând textele sacre cu grijă și inteligență.",
+    "berean-body-2": "Minte deschisă. Inimă disponibilă. Rațiune mereu trează.",
+    "berean-body-3": "Te invităm să citești această carte fără prejudecăți, dar și fără naivitate. Verifică, reflectează, apoi decide singur.",
+    "buy-label": "📖 Cumpără acum pe Amazon",
+    "buy-sub": "Format broșat — livrare la domiciliu",
+    "footer-meta": "Matteo Socci · 755 de pagini · 824 de reflecții",
+    "avail-note": "În prezent, această carte este disponibilă doar în limba italiană. De îndată ce va exista o traducere în limba română, aceasta va fi publicată aici."
+  },
+  ja: {
+    "eyebrow": "人生を変える、魂の書",
+    "gloss": "「心を照らす一筋の光」",
+    "tagline": "永遠に消えない幸せを見つけよう",
+    "stat-pages": "ページ", "stat-refl": "省察", "stat-themes": "テーマ",
+    "cta-buy": "Amazonで購入",
+    "quote": "「あなたが誰であろうと、何を信じていようと関係ありません。この本のページの中に、あなた自身に深く関わる何かを見出すことでしょう。」",
+    "question": "すべてを手にしているように見えても、何かが足りないと感じたことはありませんか。痛みや喜び、あまりにも早く過ぎ去っていく日々に、意味を与えてくれる何かを探し求めたことはありませんか。",
+    "promise-1": "魂の最も深い問いへの、真実の答え",
+    "promise-2": "決して消えることのない、深い内なる喜び",
+    "promise-3": "暗い日々を照らす光、苦しみの中で支える力",
+    "promise-4": "いつもあなたを探し求めてきた「臨在」との出会い",
+    "promise-5": "人生で最も困難な瞬間における、揺るぎない希望",
+    "promise-6": "世界の混沌にも動じない、真実の平安",
+    "forwhom-label": "この本は、こんなあなたのための一冊です",
+    "forwhom-1": "すべてを持っているように見えても、何かが足りないと感じている",
+    "forwhom-2": "時が経っても消えない喜びを探している",
+    "forwhom-3": "傷ついていて、真の慰めを必要としている",
+    "forwhom-4": "道に迷い、進むべき方向を探している",
+    "forwhom-5": "疑いを抱きながらも、心の奥底で真実を渇望している",
+    "forwhom-6": "より輝きに満ちた、深い夫婦関係を望んでいる",
+    "forwhom-7": "死や苦しみに対する恐れを抱いている",
+    "forwhom-8": "聖書の神を、より身近に知りたいと願っている",
+    "themes-label": "本書が放つ光の一部",
+    "themes": ["神と人間","被造物の美しさ","人生の意味","自由意志","日常の中のイエス","内なる平安","人を変える信仰","幸せな結婚","真の喜び","苦しみと痛み","希望","死という神秘","そのほか多数..."],
+    "cta-strip": "⚡ 先延ばしにしないでください。この光のない一日一日は、闇の一日が積み重なっていくことなのです。 ⚡",
+    "cta-strip-2": "⚡ 先延ばしにしないでください。この光のない一日一日は、闇の一日が積み重なっていくことなのです。 ⚡",
+    "back-eyebrow": "心を揺さぶり、慰め、そして変える一冊の本",
+    "back-sub": "永遠に消えない幸せを見つけよう — マッテオ・ソッチ",
+    "back-intro-1": "これは、ほかのどんな本とも違います。これは一つの出会いです。あなたの魂に語りかけ、あなたの中にある最も真実な部分に触れる声なのです。",
+    "back-intro-2": "824の心を打つ省察・755ページ・人生における幾多の深いテーマ。",
+    "pullquote": "「多くを読み、すべてを知っていると思っている人にとっては、挑戦となるでしょう。これまで似たものを読んだことがない人にとっては、発見となるでしょう。答えを探し求めている人にとっては、鍵となるでしょう。何も探し求めていない人にとっては、目覚めとなるでしょう。」",
+    "pullquote-attr": "— 本文より",
+    "card1-title": "神とは、本当は誰なのか",
+    "card1-body": "遠く隔たった存在ではなく、個人的な関係を望んでおられる父なる方。押しつけることなく、耳を傾け、寄り添い、導いてくださいます。",
+    "card2-title": "被造物の美しさ",
+    "card2-body": "星空、波、鳥のさえずり。そのすべての一つひとつが、創造主の愛の生きたしるしなのです。",
+    "card3-title": "人生の意味",
+    "card3-body": "「なぜ私はここにいるのか」――慌ただしい生活から、真の目的と内なる充足に満ちた存在へ。",
+    "card4-title": "内なる平安と真の喜び",
+    "card4-body": "状況に左右されない深い喜び。それは人生の意味との出会いに根ざしています。",
+    "card5-title": "幸せな結婚",
+    "card5-body": "愛と敬意と誠実さをもって、確かで、喜びに満ち、長く続く結婚を築くために。",
+    "card6-title": "苦しみ、希望、そして死",
+    "card6-body": "苦しみの中で、誰も独りではありません。暗い時にも力があり、最大の神秘の彼方にも光があります。",
+    "berean-title": "ベレア人の精神とは何か",
+    "berean-subtitle": "— この精神をもって本書を読んでください",
+    "berean-body-1": "ベレア人とは、古代において、稀有な姿勢で知られた人々でした。彼らは熱心に耳を傾けながらも、すべてを自らの目で確かめ、注意深く知性をもって聖なる書物を調べたのです。",
+    "berean-body-2": "開かれた心。受け入れる心。常に働き続ける理性。",
+    "berean-body-3": "私たちは、あなたに先入観なく、しかし無邪気にでもなく、この本を読んでいただきたいのです。確かめ、じっくり考え、そして自分自身で決めてください。",
+    "buy-label": "📖 今すぐAmazonで購入",
+    "buy-sub": "紙の書籍版 — ご自宅までお届け",
+    "footer-meta": "マッテオ・ソッチ · 755ページ · 824の省察",
+    "avail-note": "本書は現在、イタリア語版のみの提供となっております。日本語訳が完成し次第、こちらに公開いたします。"
+  },
+  zh: {
+    "eyebrow": "一部改变人生的心灵之作",
+    "gloss": "「照亮心灵的一道光」",
+    "tagline": "发现永恒长存的幸福",
+    "stat-pages": "页", "stat-refl": "篇沉思", "stat-themes": "主题",
+    "cta-buy": "在亚马逊购买",
+    "quote": "「无论你是谁,无论你信仰什么:在这些书页中,你都会发现与你自己息息相关的东西。」",
+    "question": "你是否曾有过这样的感觉:即使拥有了一切,却仍觉得缺少了什么?你是否曾寻找过一种意义,能够赋予痛苦、喜悦以及那些匆匆流逝的日子以真正的价值?",
+    "promise-1": "对灵魂最深处问题的真实回答",
+    "promise-2": "永不消逝的深切内心喜悦",
+    "promise-3": "照亮黑暗日子的光,支撑苦难的力量",
+    "promise-4": "与那始终在寻找你的「临在」相遇",
+    "promise-5": "在人生最艰难时刻中坚定不移的希望",
+    "promise-6": "在世界的混乱中依然屹立不倒的真正平安",
+    "forwhom-label": "如果你符合以下情况,这本书就是为你而写",
+    "forwhom-1": "即使拥有一切,仍感觉缺少了什么",
+    "forwhom-2": "在寻找一种不会随时间消逝的喜悦",
+    "forwhom-3": "内心受伤,需要真正的安慰",
+    "forwhom-4": "迷失了方向,正在寻找出路",
+    "forwhom-5": "心存怀疑,却在内心深处渴望真理",
+    "forwhom-6": "渴望拥有一段更加光明、更加深厚的婚姻",
+    "forwhom-7": "对死亡或苦难感到恐惧",
+    "forwhom-8": "渴望更深入地认识《圣经》中的上帝",
+    "themes-label": "本书所展现的部分光辉主题",
+    "themes": ["上帝与人","造物之美","生命的意义","自由意志","日常生活中的耶稣","内心的平安","改变人生的信仰","幸福的婚姻","真正的喜悦","苦难与痛苦","希望","死亡之谜","以及更多..."],
+    "cta-strip": "⚡ 不要再拖延了。没有这道光的每一天,都是又一天的黑暗。 ⚡",
+    "cta-strip-2": "⚡ 不要再拖延了。没有这道光的每一天,都是又一天的黑暗。 ⚡",
+    "back-eyebrow": "一部震撼心灵、抚慰人心、改变生命的书",
+    "back-sub": "发现永恒长存的幸福 — 马泰奥·索奇",
+    "back-intro-1": "这不是一本普通的书,而是一场相遇。一个对你的灵魂说话的声音,触及你内心最真实的部分。",
+    "back-intro-2": "824篇发人深省的沉思 · 755页 · 涵盖生命中众多深刻的主题。",
+    "pullquote": "「对于读过很多书、自认为无所不知的人来说,这将是一次挑战。对于从未读过类似作品的人来说,这将是一次发现。对于寻求答案的人来说,这将是一把钥匙。对于什么都不寻求的人来说,这将是一次觉醒。」",
+    "pullquote-attr": "— 摘自本书",
+    "card1-title": "上帝到底是谁?",
+    "card1-body": "祂并非遥不可及的存在,而是渴望与你建立个人关系的天父。祂倾听、陪伴、引导,却从不强加于人。",
+    "card2-title": "造物之美",
+    "card2-body": "星空、波浪、鸟鸣——每一个元素都是造物主之爱的鲜活印记。",
+    "card3-title": "生命的意义",
+    "card3-body": "「我为何在此?」——从匆忙焦虑的生活,走向充满真实目标与内心圆满的存在。",
+    "card4-title": "内心的平安与真正的喜悦",
+    "card4-body": "一种不依赖外在环境的深沉喜悦,根植于与生命意义的相遇之中。",
+    "card5-title": "幸福的婚姻",
+    "card5-body": "以爱、尊重与忠诚,建立一段稳固、喜乐且长久的婚姻。",
+    "card6-title": "苦难、希望与死亡",
+    "card6-body": "在痛苦中,没有人是孤独的。在黑暗的时刻依然有力量,在最大的奥秘之外依然有光。",
+    "berean-title": "什么是庇哩亚精神?",
+    "berean-subtitle": "— 请怀着这种精神来阅读本书",
+    "berean-body-1": "庇哩亚人是古代一个以罕见态度而闻名的民族:他们怀着热忱倾听,却又亲自核实一切,用心思与智慧仔细查考经文。",
+    "berean-body-2": "开放的心智。乐于接纳的心。始终清醒运作的理性。",
+    "berean-body-3": "我们邀请你不带偏见、却也不天真轻信地来阅读本书。核实、思考,然后由你自己做出决定。",
+    "buy-label": "📖 立即在亚马逊购买",
+    "buy-sub": "平装版 — 送货上门",
+    "footer-meta": "马泰奥·索奇 · 755页 · 824篇沉思",
+    "avail-note": "本书目前仅提供意大利语版本。中文译本一经完成,将立即在此发布。"
+  },
+  ru: {
+    "eyebrow": "Духовное произведение, которое меняет жизнь",
+    "gloss": "«Луч, озаряющий сердце»",
+    "tagline": "Открой счастье, которое остаётся навсегда",
+    "stat-pages": "страниц", "stat-refl": "размышлений", "stat-themes": "тем",
+    "cta-buy": "Купить на Amazon",
+    "quote": "«Неважно, кто ты и во что веришь: на этих страницах ты найдёшь нечто, что касается тебя лично.»",
+    "question": "Случалось ли тебе чувствовать, что чего-то не хватает, даже когда кажется, что у тебя есть всё? Искал ли ты когда-нибудь смысл, который придавал бы значение боли, радости, дням, пролетающим слишком быстро?",
+    "promise-1": "Истинные ответы на самые глубокие вопросы души",
+    "promise-2": "Глубокая внутренняя радость, которая никогда не угасает",
+    "promise-3": "Свет для тёмных дней, сила в страдании",
+    "promise-4": "Встреча с Присутствием, которое всегда искало тебя",
+    "promise-5": "Твёрдая надежда в самые трудные моменты жизни",
+    "promise-6": "Подлинный мир, который выдерживает хаос мира",
+    "forwhom-label": "эта книга для тебя, если...",
+    "forwhom-1": "Ты чувствуешь, что тебе чего-то не хватает, даже когда у тебя есть всё",
+    "forwhom-2": "Ты ищешь радость, которая не угасает со временем",
+    "forwhom-3": "Ты ранен и нуждаешься в истинном утешении",
+    "forwhom-4": "Ты сбился с пути и ищешь направление",
+    "forwhom-5": "Ты сомневаешься, но в глубине души жаждешь истины",
+    "forwhom-6": "Ты хочешь более светлого и глубокого брака",
+    "forwhom-7": "Ты боишься смерти или страдания",
+    "forwhom-8": "Ты хочешь ближе узнать Бога Библии",
+    "themes-label": "некоторые из лучей света этой книги",
+    "themes": ["Бог и человек","Красота творения","Смысл жизни","Свобода воли","Иисус в повседневной жизни","Внутренний мир","Вера, которая преображает","Счастливый брак","Истинная радость","Страдание и боль","Надежда","Тайна смерти","и многое другое..."],
+    "cta-strip": "⚡ Не откладывай. Каждый день без этого света — это ещё один день тьмы. ⚡",
+    "cta-strip-2": "⚡ Не откладывай. Каждый день без этого света — это ещё один день тьмы. ⚡",
+    "back-eyebrow": "книга, которая потрясает, утешает и преображает",
+    "back-sub": "Открой счастье, которое остаётся навсегда — Маттео Соччи",
+    "back-intro-1": "Это не обычная книга. Это встреча. Голос, который обращается к твоему духу и касается того, что есть в тебе самого истинного.",
+    "back-intro-2": "824 ярких размышления · 755 страниц · Множество глубоких тем жизни.",
+    "pullquote": "«Для того, кто много читал и думает, что знает всё, это будет вызовом. Для того, кто никогда не читал ничего подобного, это будет открытием. Для того, кто ищет ответы, это будет ключом. Для того, кто ничего не ищет, это будет пробуждением.»",
+    "pullquote-attr": "— из книги",
+    "card1-title": "Кто такой Бог на самом деле?",
+    "card1-body": "Не далёкая сущность, а Отец, желающий личных отношений. Он слушает, сопровождает и направляет, не навязываясь.",
+    "card2-title": "Красота творения",
+    "card2-body": "Звёздное небо, волны, пение птиц: каждый элемент — живой знак любви Творца.",
+    "card3-title": "Смысл жизни",
+    "card3-body": "«Зачем я здесь?» От суетливой жизни к существованию, полному подлинной цели и внутренней полноты.",
+    "card4-title": "Внутренний мир и истинная радость",
+    "card4-body": "Глубокая радость, не зависящая от обстоятельств, укоренённая во встрече со смыслом жизни.",
+    "card5-title": "Счастливый брак",
+    "card5-body": "Любовь, уважение и верность для построения крепкого, радостного и прочного брака.",
+    "card6-title": "Страдание, надежда и смерть",
+    "card6-body": "Никто не одинок в боли. Сила в тёмные моменты и свет за пределами величайшей тайны.",
+    "berean-title": "Что такое верейский дух?",
+    "berean-subtitle": "— читай эту книгу именно с таким настроем",
+    "berean-body-1": "Верийцы были древним народом, известным редким качеством: они слушали с воодушевлением, но всё проверяли лично, тщательно и разумно исследуя священные тексты.",
+    "berean-body-2": "Открытый разум. Отзывчивое сердце. Разум, всегда бодрствующий.",
+    "berean-body-3": "Мы приглашаем тебя читать эту книгу без предубеждений, но и без наивности. Проверяй, размышляй, а затем решай сам.",
+    "buy-label": "📖 Купить сейчас на Amazon",
+    "buy-sub": "Издание в мягкой обложке — доставка на дом",
+    "footer-meta": "Маттео Соччи · 755 страниц · 824 размышления",
+    "avail-note": "В настоящее время книга доступна только на итальянском языке. Как только появится перевод на русский язык, он будет опубликован здесь."
+  },
+  th: {
+    "eyebrow": "งานเขียนด้านจิตวิญญาณที่เปลี่ยนชีวิต",
+    "gloss": "“รังสีที่ส่องสว่างหัวใจ”",
+    "tagline": "ค้นพบความสุขที่คงอยู่ตลอดไป",
+    "stat-pages": "หน้า", "stat-refl": "บทไตร่ตรอง", "stat-themes": "หัวข้อ",
+    "cta-buy": "ซื้อบน Amazon",
+    "quote": "“ไม่ว่าคุณจะเป็นใครหรือเชื่อในสิ่งใด ในหน้าหนังสือเล่มนี้ คุณจะพบบางสิ่งที่เกี่ยวข้องกับตัวคุณโดยตรง”",
+    "question": "คุณเคยรู้สึกว่าขาดอะไรบางอย่างไปหรือไม่ แม้ในยามที่ดูเหมือนว่าคุณมีทุกสิ่งแล้วก็ตาม คุณเคยแสวงหาความหมายที่จะทำให้ความเจ็บปวด ความสุข และวันเวลาที่ผ่านไปอย่างรวดเร็วเกินไปนั้นมีคุณค่าหรือไม่",
+    "promise-1": "คำตอบที่แท้จริงต่อคำถามอันลึกซึ้งที่สุดของจิตวิญญาณ",
+    "promise-2": "ความสุขภายในอันลึกซึ้งที่ไม่มีวันเลือนหาย",
+    "promise-3": "แสงสว่างสำหรับวันเวลาอันมืดมน กำลังใจในความทุกข์ทรมาน",
+    "promise-4": "การพบกับพระผู้ทรงสถิตอยู่ ผู้ทรงแสวงหาคุณมาโดยตลอด",
+    "promise-5": "ความหวังอันมั่นคงในช่วงเวลาที่ยากลำบากที่สุดของชีวิต",
+    "promise-6": "สันติสุขที่แท้จริงซึ่งยืนหยัดต่อความวุ่นวายของโลก",
+    "forwhom-label": "หนังสือเล่มนี้เหมาะสำหรับคุณ หาก...",
+    "forwhom-1": "คุณรู้สึกว่าขาดอะไรบางอย่าง แม้จะมีทุกสิ่งแล้วก็ตาม",
+    "forwhom-2": "คุณกำลังแสวงหาความสุขที่ไม่จางหายไปตามกาลเวลา",
+    "forwhom-3": "คุณกำลังเจ็บปวดและต้องการการปลอบโยนที่แท้จริง",
+    "forwhom-4": "คุณหลงทางและกำลังมองหาทิศทาง",
+    "forwhom-5": "คุณสงสัย แต่ลึกๆ แล้วกระหายหาความจริง",
+    "forwhom-6": "คุณปรารถนาชีวิตสมรสที่สดใสและลึกซึ้งยิ่งขึ้น",
+    "forwhom-7": "คุณหวาดกลัวความตายหรือความทุกข์ทรมาน",
+    "forwhom-8": "คุณต้องการรู้จักพระเจ้าแห่งพระคัมภีร์อย่างใกล้ชิด",
+    "themes-label": "รังสีแห่งแสงสว่างบางส่วนจากหนังสือเล่มนี้",
+    "themes": ["พระเจ้าและมนุษย์","ความงดงามแห่งการทรงสร้าง","ความหมายของชีวิต","เจตจำนงเสรี","พระเยซูในชีวิตประจำวัน","สันติสุขภายใน","ความเชื่อที่เปลี่ยนแปลงชีวิต","ชีวิตสมรสที่มีความสุข","ความสุขที่แท้จริง","ความทุกข์ทรมานและความเจ็บปวด","ความหวัง","ปริศนาแห่งความตาย","และอีกมากมาย..."],
+    "cta-strip": "⚡ อย่ารอช้า ทุกวันที่ปราศจากแสงสว่างนี้คือความมืดมนอีกหนึ่งวัน ⚡",
+    "cta-strip-2": "⚡ อย่ารอช้า ทุกวันที่ปราศจากแสงสว่างนี้คือความมืดมนอีกหนึ่งวัน ⚡",
+    "back-eyebrow": "หนังสือที่สั่นสะเทือน ปลอบโยน และเปลี่ยนแปลงชีวิต",
+    "back-sub": "ค้นพบความสุขที่คงอยู่ตลอดไป — มัตเตโอ ซอกชี",
+    "back-intro-1": "นี่ไม่ใช่หนังสือธรรมดาเล่มหนึ่ง แต่เป็นการพบปะ เป็นเสียงที่พูดกับจิตวิญญาณของคุณ และสัมผัสถึงสิ่งที่จริงแท้ที่สุดภายในตัวคุณ",
+    "back-intro-2": "824 บทไตร่ตรองอันทรงพลัง · 755 หน้า · หัวข้อลึกซึ้งมากมายเกี่ยวกับชีวิต",
+    "pullquote": "“สำหรับผู้ที่อ่านมามากและคิดว่ารู้ทุกสิ่งแล้ว นี่จะเป็นความท้าทาย สำหรับผู้ที่ไม่เคยอ่านสิ่งใดที่คล้ายกันนี้มาก่อน นี่จะเป็นการค้นพบ สำหรับผู้ที่แสวงหาคำตอบ นี่จะเป็นกุญแจ สำหรับผู้ที่ไม่ได้แสวงหาสิ่งใดเลย นี่จะเป็นการตื่นรู้”",
+    "pullquote-attr": "— จากหนังสือ",
+    "card1-title": "พระเจ้าที่แท้จริงคือใคร",
+    "card1-body": "ไม่ใช่สิ่งที่อยู่ห่างไกล แต่คือพระบิดาผู้ปรารถนาความสัมพันธ์ส่วนตัวกับคุณ ทรงรับฟัง เดินเคียงข้าง และนำทาง โดยไม่ทรงบังคับ",
+    "card2-title": "ความงดงามแห่งการทรงสร้าง",
+    "card2-body": "ท้องฟ้าเต็มไปด้วยดวงดาว คลื่นทะเล เสียงเพลงของนก ทุกสิ่งล้วนเป็นเครื่องหมายที่มีชีวิตแห่งความรักของพระผู้สร้าง",
+    "card3-title": "ความหมายของชีวิต",
+    "card3-body": "“ทำไมฉันจึงอยู่ที่นี่” จากชีวิตที่เร่งรีบวุ่นวาย สู่การดำรงอยู่ที่เต็มไปด้วยเป้าหมายที่แท้จริงและความสมบูรณ์ภายใน",
+    "card4-title": "สันติสุขภายในและความสุขที่แท้จริง",
+    "card4-body": "ความสุขอันลึกซึ้งที่ไม่ขึ้นอยู่กับสถานการณ์ หยั่งรากลึกในการพบกับความหมายของชีวิต",
+    "card5-title": "ชีวิตสมรสที่มีความสุข",
+    "card5-body": "ความรัก ความเคารพ และความซื่อสัตย์ เพื่อสร้างชีวิตสมรสที่มั่นคง เปี่ยมสุข และยั่งยืน",
+    "card6-title": "ความทุกข์ทรมาน ความหวัง และความตาย",
+    "card6-body": "ไม่มีใครต้องเผชิญความเจ็บปวดตามลำพัง มีพลังในยามมืดมน และมีแสงสว่างที่อยู่เหนือปริศนาอันยิ่งใหญ่ที่สุด",
+    "berean-title": "จิตวิญญาณแบบชาวเบโรอาคืออะไร",
+    "berean-subtitle": "— จงอ่านหนังสือเล่มนี้ด้วยจิตวิญญาณเช่นนี้",
+    "berean-body-1": "ชาวเบโรอาเป็นชนชาติในสมัยโบราณที่มีชื่อเสียงในเรื่องท่าทีอันหาได้ยาก พวกเขารับฟังด้วยความกระตือรือร้น แต่ก็ตรวจสอบทุกสิ่งด้วยตนเอง โดยพิจารณาพระคัมภีร์อย่างรอบคอบและด้วยสติปัญญา",
+    "berean-body-2": "จิตใจที่เปิดกว้าง หัวใจที่พร้อมรับฟัง เหตุผลที่ตื่นตัวอยู่เสมอ",
+    "berean-body-3": "เราขอเชิญชวนให้คุณอ่านหนังสือเล่มนี้โดยปราศจากอคติ แต่ก็ไม่หลงเชื่อโดยไร้เดียงสาเช่นกัน จงตรวจสอบ ไตร่ตรอง แล้วจึงตัดสินใจด้วยตนเอง",
+    "buy-label": "📖 ซื้อทันทีบน Amazon",
+    "buy-sub": "ฉบับปกอ่อน — จัดส่งถึงบ้าน",
+    "footer-meta": "มัตเตโอ ซอกชี · 755 หน้า · 824 บทไตร่ตรอง",
+    "avail-note": "ขณะนี้หนังสือเล่มนี้มีจำหน่ายเฉพาะฉบับภาษาอิตาลีเท่านั้น เมื่อมีฉบับแปลภาษาไทยพร้อมแล้ว จะนำมาเผยแพร่ที่นี่"
+  },
+  ar: {
+    "eyebrow": "عملٌ روحي يُغيّر الحياة",
+    "gloss": "«شعاعٌ يُنير القلب»",
+    "tagline": "اكتشف السعادة التي تدوم إلى الأبد",
+    "stat-pages": "صفحة", "stat-refl": "تأملًا", "stat-themes": "مواضيع",
+    "cta-buy": "اشترِ على أمازون",
+    "quote": "«لا يهم من تكون أو بماذا تؤمن: ستجد في هذه الصفحات شيئًا يخصّك عن قرب.»",
+    "question": "هل شعرتَ يومًا أن شيئًا ما ينقصك، حتى عندما يبدو أنك تملك كل شيء؟ هل بحثتَ يومًا عن معنى يمنح الألمَ والفرحَ والأيامَ التي تمرّ بسرعة كبيرة، دلالةً حقيقية؟",
+    "promise-1": "أجوبة حقيقية عن أعمق أسئلة الروح",
+    "promise-2": "فرحٌ داخليٌّ عميق لا يذبل أبدًا",
+    "promise-3": "نورٌ للأيام المظلمة، وقوةٌ في وقت المعاناة",
+    "promise-4": "لقاءٌ مع الحضور الذي ما فتئ يبحث عنك",
+    "promise-5": "رجاءٌ ثابت في أصعب لحظات الحياة",
+    "promise-6": "سلامٌ حقيقي يصمد أمام فوضى العالم",
+    "forwhom-label": "هذا الكتاب لك إذا...",
+    "forwhom-1": "تشعر أن شيئًا ما ينقصك، حتى عندما تملك كل شيء",
+    "forwhom-2": "تبحث عن فرحٍ لا يتلاشى مع مرور الوقت",
+    "forwhom-3": "أنت مجروح وتحتاج إلى عزاءٍ حقيقي",
+    "forwhom-4": "فقدتَ الطريق وتبحث عن اتجاه",
+    "forwhom-5": "تشك، لكنك في أعماقك تتعطش إلى الحقيقة",
+    "forwhom-6": "تريد زواجًا أكثر إشراقًا وعمقًا",
+    "forwhom-7": "تخاف من الموت أو من المعاناة",
+    "forwhom-8": "تريد أن تعرف إله الكتاب المقدس عن قرب",
+    "themes-label": "بعض أشعة النور في هذا الكتاب",
+    "themes": ["الله والإنسان","جمال الخليقة","معنى الحياة","الإرادة الحرة","يسوع في الحياة اليومية","السلام الداخلي","إيمانٌ يُحوّل","زواجٌ سعيد","الفرح الحقيقي","المعاناة والألم","الرجاء","سرّ الموت","والمزيد..."],
+    "cta-strip": "⚡ لا تُؤجّل. كل يومٍ بلا هذا النور هو يومٌ إضافي من الظلام. ⚡",
+    "cta-strip-2": "⚡ لا تُؤجّل. كل يومٍ بلا هذا النور هو يومٌ إضافي من الظلام. ⚡",
+    "back-eyebrow": "كتابٌ يهزّ، ويُعزّي، ويُحوّل",
+    "back-sub": "اكتشف السعادة التي تدوم إلى الأبد — ماتيو سوتشي",
+    "back-intro-1": "هذا ليس كتابًا كباقي الكتب. إنه لقاء. صوتٌ يخاطب روحك، ويلامس أصدق ما فيك.",
+    "back-intro-2": "824 تأملًا مُلهمًا · 755 صفحة · مجموعة واسعة من المواضيع العميقة في الحياة.",
+    "pullquote": "«لمن قرأ الكثير ويظن أنه يعرف كل شيء، سيكون تحديًا. ولمن لم يقرأ يومًا شيئًا مشابهًا، سيكون اكتشافًا. ولمن يبحث عن أجوبة، سيكون مفتاحًا. ولمن لا يبحث عن شيء، سيكون صحوة.»",
+    "pullquote-attr": "— من الكتاب",
+    "card1-title": "من هو الله حقًا؟",
+    "card1-body": "ليس كيانًا بعيدًا، بل أبًا يرغب في علاقة شخصية. يُصغي، ويُرافق، ويُرشد من دون أن يفرض نفسه.",
+    "card2-title": "جمال الخليقة",
+    "card2-body": "السماء المرصّعة بالنجوم، الأمواج، تغريد الطيور: كل عنصر هو علامة حية على محبة الخالق.",
+    "card3-title": "معنى الحياة",
+    "card3-body": "«لماذا أنا هنا؟» من حياةٍ محمومة إلى وجودٍ مفعم بهدفٍ حقيقي واكتمالٍ داخلي.",
+    "card4-title": "السلام الداخلي والفرح الحقيقي",
+    "card4-body": "فرحٌ عميق لا يتوقف على الظروف، متجذّرٌ في اللقاء مع معنى الحياة.",
+    "card5-title": "الزواج السعيد",
+    "card5-body": "الحب والاحترام والوفاء لبناء زواجٍ متينٍ وسعيدٍ ودائم.",
+    "card6-title": "المعاناة والرجاء والموت",
+    "card6-body": "لا أحد وحيدٌ في ألمه. قوةٌ في اللحظات المظلمة، ونورٌ يتجاوز أعظم الأسرار.",
+    "berean-title": "ما هي الروح البيرية؟",
+    "berean-subtitle": "— اقرأ هذا الكتاب بهذه الروح",
+    "berean-body-1": "كان أهل بيرية شعبًا من العصور القديمة، اشتهروا بموقفٍ نادر: كانوا يُصغون بحماس، لكنهم كانوا يتحققون من كل شيء بأنفسهم، فاحصين النصوص المقدسة بعناية وذكاء.",
+    "berean-body-2": "عقلٌ منفتح. قلبٌ مستعد. عقلٌ متيقظٌ دائمًا.",
+    "berean-body-3": "ندعوك إلى قراءة هذا الكتاب من دون تحيّز، ولكن أيضًا من دون سذاجة. تحقّق، تأمّل، ثم قرّر بنفسك.",
+    "buy-label": "📖 اشترِ الآن على أمازون",
+    "buy-sub": "نسخة ورقية — التوصيل إلى المنزل",
+    "footer-meta": "ماتيو سوتشي · 755 صفحة · 824 تأملًا",
+    "avail-note": "هذا الكتاب متوفر حاليًا باللغة الإيطالية فقط. وبمجرد توفر ترجمة عربية، ستُنشر هنا."
   }
 };
 
@@ -604,6 +951,7 @@ function setLang(lang) {
   const dict = i18n[lang];
   if (!dict) return;
   document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n');
@@ -643,7 +991,7 @@ function setLang(lang) {
 }
 
 const bl = (navigator.language || 'it').slice(0, 2);
-setLang(['it','de','en','es','fr','pt'].includes(bl) ? bl : 'it');
+setLang(['it','de','en','es','fr','pt','ro','ja','zh','ru','th','ar'].includes(bl) ? bl : 'it');
 </script>
 </body>
 </html>
